@@ -78,5 +78,37 @@ langgraph_agent.py
 ├── tools              calculator, current_time, random_joke
 ├── State              TypedDict with messages (append-only via add_messages)
 ├── build_graph()      wires chatbot → tools_condition → tools → chatbot
-└── main()             chat loop with persistent message history
+└── main()             chat loop without persistent message history 
 ```
+## Why without persistent message history?
+
+```python
+class State(TypedDict):
+    messages: Annotated[list, add_messages]
+```
+
+`add_messages` is a **reducer**, it merges new messages into the state
+automatically as the graph moves between nodes within a single run.
+
+But it knows nothing about previous runs.
+
+Each `graph.invoke()` starts with whatever you pass in.
+If you pass only the current message, that is all the graph sees.
+Previous turns are gone.
+
+```
+Run 1:  invoke(["Hi"])                    → state has 2 messages
+Run 2:  invoke(["Can you sum 10, 20?"])   → state has 2 messages, "Hi" is gone
+```
+
+To persist the conversation, carry the full state across calls:
+
+```python
+state = {"messages": []}          # lives outside the loop
+
+state["messages"].append(HumanMessage(content=user_input))
+state = graph.invoke(state)       # pass full history in, get full history back
+```
+
+Now each run receives the entire conversation and adds to it.
+`add_messages` takes care of merging — you just have to keep passing it forward.

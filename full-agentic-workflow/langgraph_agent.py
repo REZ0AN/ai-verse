@@ -108,8 +108,6 @@ def main() -> None:
 
     print("LangGraph Chatbot  (type 'exit' to quit)\n")
 
-    history = []
-
     while True:
         try:
             user_input = input("You: ").strip()
@@ -123,17 +121,10 @@ def main() -> None:
         if not user_input:
             continue
 
-        history.append(HumanMessage(content=user_input))
-
-        result = graph.invoke({"messages": history})
-
-        # update history with full message list (includes tool calls)
-        history = result["messages"]
-
-        # last message is always the final assistant reply
-        reply = history[-1].content.split('</thought>')[-1].strip() if history else ""
+        result = graph.invoke({"messages": [HumanMessage(content=user_input)]})
+        print(result)
+        reply = result["messages"][-1].content.split("</thought>")[-1].strip()
         print(f"Bot: {reply}\n")
-
 
 if __name__ == "__main__":
     main()
