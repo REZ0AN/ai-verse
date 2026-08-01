@@ -1,4 +1,3 @@
-```markdown
 # Basic LangGraph Agent
 
 The smallest possible LangGraph graph — one node, one state, one edge.
@@ -49,5 +48,4 @@ The graph wires nodes together with edges and runs on `.invoke()`:
 
 ```python
 graph.invoke({"message": "Hi"})
-```
 ```
