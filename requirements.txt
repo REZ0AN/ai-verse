@@ -4,3 +4,5 @@ python-dotenv
 langgraph
 langchain-core
 langchain-openai
+langfuse
+langchain
