@@ -6,3 +6,14 @@ langchain-core
 langchain-openai
 langfuse
 langchain
+# --- web ---
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+ 
+# --- database ---
+sqlalchemy
+aiosqlite
+alembic
